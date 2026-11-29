@@ -6,6 +6,7 @@ CScene::CScene()
     , m_SceneList()
     , m_RequestScene()
     , m_BGM()
+	, m_Situation(enSituation::Ready)
 {
 }
 //次に呼ぶシーンの取得

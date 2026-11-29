@@ -355,7 +355,7 @@ void CPlayer::Delta_State()
 	{
 		TargetSize = Default_Size + (0.004f * (m_Life - 1));
 
-		m_Speed = TimeSpeed / m_Life;
+		//m_Speed = TimeSpeed / m_Life;
 	}
 
 	// サイズを増やす

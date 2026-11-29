@@ -28,7 +28,6 @@ namespace
 CGame::CGame()
 	: CScene				()
 	, m_scale				(0.f)
-	, m_Massage				(enMassage::Ready)
 {
 	//BGM設定
 	m_BGM = L"BGM\\MouningGame";
@@ -108,7 +107,7 @@ void CGame::Release()
 //動作関数
 void CGame::Update()
 {
-	switch (m_Massage)
+	switch (m_Situation)
 	{
 		case CGame::Ready:
 			if (m_pPlayer.Spawn())
@@ -120,7 +119,7 @@ void CGame::Update()
 					//時間のリセット
 					CTime::GetInstance()->Reset();
 					//メインに移行
-					m_Massage = enMassage::Main;
+					m_Situation = enSituation::Main;
 					m_scale = 0.f;
 				}
 			}
@@ -149,23 +148,24 @@ void CGame::Update()
 			//時間が来たら
 			if (m_Flag || CTime::GetInstance()->MaxTime())
 			{
-				m_Massage = enMassage::Finish;
+				m_Situation = enSituation::Trans;
 			}
 		}
 			break;
-		case CGame::Finish:
+		case CGame::Trans:
 			//数秒貯めた後TAKEOFF
 			m_pMessage->SetPatternNo(0, 2);
 
 			if (delta_clamp(m_scale += 0.05f, 1.7f))
 			{
+				CEffect::StopAll();
 				//スコアをファイルに保存
 				m_pScores.ResultScore();
 				// フェードアウト開始
 				m_Start = true;
 			}
 	        // シーン遷移
-	        UpdateTransition(false);
+	         UpdateTransition(false);
 			break;
 		default:
 			break;
@@ -197,7 +197,7 @@ void CGame::Draw()
 	m_pTimeUI->Draw();
 
 	CDirectX11::GetInstance()->SetDepth(false);
-	if (m_Massage != enMassage::Main)
+	if (m_Situation != enSituation::Main)
 	{
 		m_pMessage->Draw();
 	}
@@ -252,7 +252,7 @@ void CGame::Sky()
 	constexpr float StartAngle = -D3DX_PI / 1.99f;
 
 	// 1回転
-	constexpr float MaxAngle = D3DX_PI * 1.1f;
+	constexpr float MaxAngle = D3DX_PI * 1.f;
 
 	float angle = StartAngle + ratio * MaxAngle;
 

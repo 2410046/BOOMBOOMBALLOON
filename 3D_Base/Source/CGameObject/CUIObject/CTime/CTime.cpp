@@ -2,7 +2,7 @@
 #include <algorithm>
 // コンストラクタ
 CTime::CTime()
-    : m_Max      ( 10.f )
+    : m_Max      ( 60.f )
 {
     // 表示するスプライトを接続
     AttachSprite(*CAssetManager::GetSprite2D(L"TimeArrow"));

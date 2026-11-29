@@ -35,14 +35,23 @@ public:
     //次に呼ぶシーンの取得
     std::string GetRequestScene() const;
 protected:
+    //シーンごとの場面
+    enum enSituation
+    {
+        Ready,
+        Main,
+        Trans,
+    };
     // シーン遷移更新
     void UpdateTransition(bool UseSelect = true);
 protected:
     int         m_Select;       //選択No
     bool        m_Start;        //選択決定
     std::wstring m_BGM;         //BGM
+    enSituation m_Situation;    //シーンの状態
 
     std::vector<std::string> m_SceneList;//次に呼ぶシーンリスト
     std::string m_RequestScene;         //次に呼ぶシーン
+
 };
 

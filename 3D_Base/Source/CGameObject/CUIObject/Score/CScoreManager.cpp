@@ -13,10 +13,10 @@ namespace
         {1110.f, 40.f, 0.f},  // ID : 3
     };
 
-    const int SCORE_[] =
-    {
-         20,70,33,1110
-    };
+    //const int SCORE_[] =
+    //{
+    //     20,70,33,1110
+    //};
     // スコアの最大数
     constexpr int Max = 4;
 }
@@ -39,6 +39,7 @@ void CScoreManager::NewScore()
         score->SetID(i);
         //座標を設定
         score->SetPosition(SCORE_POS[i]);
+		//score->Fluctuation(SCORE_[i]);
         //スコアの登録
         m_Scores.emplace_back(std::move(score));
     }

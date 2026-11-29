@@ -18,6 +18,8 @@ public:
 	virtual void Draw()override;
 	// 選択肢の基準座標を設定
 	void SetBasePosition(D3DXVECTOR3 pos);
+	// 選択肢の基準座標を取得
+	D3DXVECTOR3 GetBasePosition() const{ return m_BasePosition; }
 
     //--------------------------------------
 	// 選択状態に応じて表示パターンを設定

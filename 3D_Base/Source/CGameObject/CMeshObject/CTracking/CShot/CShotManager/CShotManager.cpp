@@ -12,7 +12,7 @@ CShotManager::~CShotManager()
 
 void CShotManager::NewShot(CTracking* pTracking)
 {
-#if 0
+#if 1
     // プレイヤーIDからTracking取得
     if (pTracking == nullptr)
     {

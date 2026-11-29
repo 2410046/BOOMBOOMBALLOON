@@ -22,22 +22,17 @@ void CPlayerManager::NewPlayer()
     // コントローラー接続数
     int padCount = CXInput::GetInstance(0)->GetPadID();
 
-    //// 人間プレイヤーは1人
-    //int playerCount = 0;
-
-    //// COM人数
-    //int comCount = Max - playerCount;
-
     for (int i = 0; i < Max; i++)
     {
          std::unique_ptr<CPlayer> player = nullptr;
-       // if (i < padCount)
+
+        if (i < padCount)
          {
              player = std::make_unique<CPlayer>();
          }
-        // else
+         else
          {
-             //player = std::make_unique<CCom>();
+             player = std::make_unique<CCom>();
          }
 
          //メッシュの接続

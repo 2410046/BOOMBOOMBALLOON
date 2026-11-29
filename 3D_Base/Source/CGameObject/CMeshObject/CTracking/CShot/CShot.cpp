@@ -23,7 +23,7 @@ CShot::~CShot()
 }
 void CShot::Init(CTracking* pTracking,float Angle)
 {
-#if 0
+#if 1
 	if (pTracking == nullptr)
 	{
 		return;
@@ -37,7 +37,7 @@ void CShot::Init(CTracking* pTracking,float Angle)
 	m_vQuaternion =
 		pTracking->GetQuaternion();
 
-	AttachMesh(*AssetManager::GetStatic(L"Asset\\Shot"));
+	AttachMesh(*CAssetManager::GetStatic(L"Asset\\Shot"));
 
 	// プレイヤーID
 	m_ID = pTracking->GetID();
@@ -126,7 +126,7 @@ void CShot::Update()
 	m_pReaction->Update();
 
 	// リアクション終了
-	if (m_pReaction->TimeOut())
+	if (!m_pReaction->IsActive()|| m_pReaction->TimeOut())
 	{
 		m_ShotFlag = false;
 	}

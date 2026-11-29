@@ -72,7 +72,7 @@ HRESULT CSelect::LoadData()
 
 		m_pSelect[i]->AttachSprite(
 			*CAssetManager::GetSprite2D(L"SelectText"));
-		m_pSelect[i]->SetPatternNo(0, i);
+		m_pSelect[i]->SetPatternNo(i, 2);
 		m_pSelect[i]->SetBasePosition(Sell_Pos);
 	}
 
@@ -209,16 +209,17 @@ void CSelect::PlayerActive()
 			// 該当するプレイヤーの表示パターンを変更
 			// i + 1 はプレイヤー番号（P1～P4）
 			m_pActive[i]->SetPatternNo(0, i + 1);
-			 m_pPlayer[i]->TurnUpdate(true);
+
+			float posY = m_pPlayer[i]->GetPosition().y;
+			//プレイヤーを動かす
+			m_pPlayer[i]->UpDown(posY);
 		}
 		else
 		{
 			//回転
 			// 接続されていないプレイヤーをCOM
 			m_pActive[i]->SetPatternNo(0, 0);
-			float posY = m_pPlayer[i]->GetPosition().y;
-			//プレイヤーを動かす
-            m_pPlayer[i]->UpDown(posY);
+
 		}
 
 	}
