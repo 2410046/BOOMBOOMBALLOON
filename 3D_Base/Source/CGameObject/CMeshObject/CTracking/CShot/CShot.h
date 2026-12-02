@@ -1,6 +1,9 @@
 #pragma once
 #include "CMeshObject/CCharacter.h"
+#include "Reaction/CReactionApply/CReactionFactory.h"
 #include "CMeshObject/CTracking/CTrackingManager/CTrackingManager.h"
+
+
 //ブースとを使ってショットの動作を
 /********************************************************************************
 * ショットクラス

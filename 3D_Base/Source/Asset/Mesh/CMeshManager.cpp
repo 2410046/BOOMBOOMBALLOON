@@ -1,7 +1,5 @@
 ﻿#include "CMeshManager.h"
-// メッシュの保存先と拡張子
-static const std::wstring STATIC_MESH_DIR = L"Data\\Mesh\\Static\\";
-static const std::wstring SKIN_MESH_DIR = L"Data\\Mesh\\Skin\\";
+// メッシュの拡張子
 static const std::wstring MESH_X = L".X";
 
 // コンストラクタ
@@ -37,6 +35,9 @@ CStaticMesh* CMeshManager::GetStatic(
 
 	// まだ存在しないので生成
 	auto mesh = std::make_unique<CStaticMesh>();
+	// メッシュの保存先
+	static const std::wstring STATIC_MESH_DIR 
+		            = L"Data\\Mesh\\Static\\";
 
 	// ファイルパスを作成
 	std::wstring fullPath =
@@ -70,7 +71,9 @@ CSkinMesh* CMeshManager::GetSkin(
 	// まだ存在しないので生成
 	auto mesh = std::make_unique<CSkinMesh>();
 
-
+	// メッシュの保存先
+	static const std::wstring SKIN_MESH_DIR 
+		              = L"Data\\Mesh\\Skin\\";
 	// ファイルパス作成
 	std::wstring fullPath =
 		SKIN_MESH_DIR + name + MESH_X;

@@ -1,9 +1,6 @@
 #pragma once
-#include <vector>
-#include <memory>
-
 #include "CMeshObject/CTracking/CBallun/CBalloon.h"
-#include "CMeshObject/CTracking/CTracking.h"
+
 //============================================================
 // BalloonManager
 //============================================================

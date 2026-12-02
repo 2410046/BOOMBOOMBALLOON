@@ -118,6 +118,8 @@ public:
 
 	//コントローラーが接続されているか
 	bool IsControllerConnected(int no);
+	// 接続中のコントローラー番号を取得
+	int GetControlPadNo();
 private:
 	//キー入力の更新.
 	bool UpdateStatus();

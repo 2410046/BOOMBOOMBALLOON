@@ -1,5 +1,5 @@
 #include "CBoost.h"
-#include <cmath>
+
 
 CBoost::CBoost()
     :CReaction()

@@ -1,10 +1,6 @@
 ﻿#pragma once
-#include <vector>
-#include <memory>
 #include "CGameObject/CMeshObject/CPlayer/CPlayer.h"//プレイヤークラス
 #include "CGameObject/CMeshObject/CPlayer/CCOM/CCOM.h"//コンピュータークラス
-#include "CGameObject/CMeshObject/CTracking/CTracking.h"//追尾クラス
-#include "CGameObject/CUIObject/CAttackIcon/CAttackIcon.h"	//攻撃アイコン
 /********************************************************************************
 * プレイヤーマネージャークラス
 **/

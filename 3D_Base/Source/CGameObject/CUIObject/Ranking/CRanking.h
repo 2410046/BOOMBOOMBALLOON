@@ -1,14 +1,11 @@
 ﻿#pragma once
-#include "CGameObject/CUIObject/CUIObject.h"
+#include "CGameObject/CUIObject/Number/Number.h"
 #include "Singleton.h"
-#include <vector>
-#include <iostream>
-#include <algorithm> 
 /********************************************************************************
 *	ランキングクラス
 **/
 class CRanking
-    : public CUIObject, public Singleton<CRanking>
+    : public Number, public Singleton<CRanking>
 {
 public:
         //プレイヤーのスコアデータ

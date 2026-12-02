@@ -1,5 +1,4 @@
 #include "CShotManager.h"
-#include "CMeshObject/CTracking/CTrackingManager/CTrackingManager.h"
 
 CShotManager::CShotManager()
 {

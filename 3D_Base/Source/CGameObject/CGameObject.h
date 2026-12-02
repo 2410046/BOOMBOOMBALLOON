@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "Camera/CCamera.h"		
-#include "Asset/SoundManager/CSoundManager.h"
 #include "Asset/CAssetManager/CAssetManager.h"
 
 /**************************************************

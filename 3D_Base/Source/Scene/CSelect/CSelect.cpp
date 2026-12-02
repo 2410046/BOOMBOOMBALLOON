@@ -1,5 +1,4 @@
 ﻿#include "CSelect.h"
-
 // 定数定義
 namespace
 {
@@ -53,7 +52,7 @@ void CSelect::Create()
 		m_pPlayer.push_back(std::move(player));
 	}
 
-	m_pBack = std::make_unique<CSpriteObject>();
+	m_pBack = std::make_unique<CUIObject>();
 
 }
 //ロード関数
@@ -61,7 +60,7 @@ HRESULT CSelect::LoadData()
 {
 
 	m_pBack->AttachSprite(
-		*CAssetManager::GetSprite3D(L"TestSky"));
+		*CAssetManager::GetSprite2D(L"TestSky"));
 
 	//選択肢の画像の読み込み、パターン番号の設定、座標の設定
 	for (int i = 0; i < m_pSelect.size(); ++i)
@@ -116,31 +115,25 @@ void CSelect::Update()
 	CSoundManager::PlayLoop(m_BGM);
 
 	//選択肢の設定
-	Selecter(m_Select, (int)m_pSelect.size(), m_Start,true);
-
+	Selecter((int)m_pSelect.size(), true);
 	//--------------------
-   // 選択中
-   //--------------------
-	if (!m_Start)
-	{
+	   // 選択中
+	   //--------------------
 		// 選択中のインデックスに応じてスプライトの表示状態（透明度）を更新		
-		for (int i = 0; i < m_pSelect.size(); ++i)
-		{
-			//選択されたときの状態
-			m_pSelect[i]->SelectState(i, m_Select, 2);
-		}
-
-		//プレイヤーの人数選択
-		PlayerActive();
-
-		Sky();
-
-		return;
+	for (int i = 0; i < m_pSelect.size(); ++i)
+	{
+		//選択されたときの状態
+		m_pSelect[i]->SelectState(i, m_Select, 2);
 	}
-	//--------------------
+
+	//プレイヤーの人数選択
+	PlayerActive();
+
+	Sky();
+
 	// シーン遷移
-	//--------------------
 	UpdateTransition();
+
 }
 //描画関数
 void CSelect::Draw()
@@ -152,7 +145,7 @@ void CSelect::Draw()
 	camera->Projection();	//プロジェクション関数
 
 	CDirectX11::GetInstance()->SetDepth(false);
-	m_pBack->Draw(camera);
+	m_pBack->Draw();
 	////選択肢の描画
 	for (size_t i = 0; i < m_pSelect.size(); ++i)
 	{
@@ -162,13 +155,17 @@ void CSelect::Draw()
 	for (size_t i = 0; i < m_pActive.size(); ++i)
 	{
 		m_pActive[i]->Draw();
+	}
+
+	CDirectX11::GetInstance()->SetDepth(true);
+
+	for (size_t i = 0; i < m_pActive.size(); ++i)
+	{
 		m_pPlayer[i]->Draw(camera);
 	}
 
 	//フェードの描画
 	CFade::GetInstance()->Draw(camera);
-
-	CDirectX11::GetInstance()->SetDepth(true);
 
 }
 
@@ -250,36 +247,3 @@ void CSelect::Sky()
 	//m_pSky->UpDown();
 	//m_pSky->Turn(XSpeed, MaxAngle);
 }
-
-//m_pPlayer[i]->Turn(true);
- //プレイヤーの人数選択
-//void CSelect::PlayerSelect()
-//{
-//	//決定したときにコントローラーを接続してプレイヤーの人数を増やさないため)
-//	if (m_Start)
-//	{
-//		return;
-//	}
-//	// 最大プレイヤー数
-//	static constexpr int Max_Player = 2;
-//	// 操作対象となるプレイヤー番号（0番コントローラ）
-//	static constexpr int Player_Index = 0;
-//	// XInputのシングルトンからプレイヤーのゲームパッドを取得
-//	CXInput* pPad = CXInput::GetInstance(Player_Index);
-//
-//	//接続したコントローラーの数
-//	int m_PadCount = 0;
-//
-//	// コントローラーの接続をチェック
-//	for (int i = 0; i < Max_Player; i++)
-//	{
-//		if (pPad->IsControllerConnected(i))
-//		{
-//			m_PadCount++;
-//		}
-//	}
-//	// UIやパターン番号に反映
-//	m_pMode->SetPatternNo(0, m_PadCount);
-//	//プレイヤー人数を決定
-//	CGameData::GetInstance()->SetPlayNo(m_PadCount);
-//}

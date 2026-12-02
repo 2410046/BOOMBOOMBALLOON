@@ -29,6 +29,4 @@ private:
 	// 座標
 	D3DXVECTOR3 m_PlayerPos;
 	int m_Life;
-	// Trackingへの参照
-	CTracking* m_pTracking;
 };

@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "CScene.h"
-#include"Scene/SelectText/CSelectText.h"  //選択肢の関数
 #include"CGameObject/CMeshObject/CCharacter.h"
 /********************************************************************************
 *	タイトルクラス.

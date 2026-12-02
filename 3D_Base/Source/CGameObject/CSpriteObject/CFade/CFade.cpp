@@ -3,7 +3,6 @@
 
 //コンストラクタ
 CFade::CFade()
-    : m_Alpha( 0.f )
 {
     //スプライトを接続
     AttachSprite(*CAssetManager::GetSprite3D(L"Black"));

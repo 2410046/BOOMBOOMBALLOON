@@ -150,6 +150,10 @@ public:
 		// 全マテリアルに反映（必要に応じて1個だけ反映でもOK）
 		for (DWORD i = 0; i < m_NumAttr; ++i)
 		{
+			if (i == 0 || i == 2)
+			{
+				continue;
+			}
 			DWORD matID = m_AttrID[i];
 			if (matID < m_NumAttr)
 				m_pMaterials[matID].Diffuse = m_Diffuse;

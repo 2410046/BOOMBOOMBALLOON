@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "CGameObject/CSpriteObject/CSpriteObject.h"
-#include <memory>
 #include "Singleton.h"
 /********************************************************************************
 *	フェードクラス
@@ -23,8 +22,6 @@ public:
     void Reset();
     //フェードアウト
     bool FadeOut();
-private:
-    float m_Alpha;      //透明度
 };
 
 

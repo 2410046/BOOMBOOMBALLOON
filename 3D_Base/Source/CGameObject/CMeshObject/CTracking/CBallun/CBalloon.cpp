@@ -2,7 +2,6 @@
 CBalloon::CBalloon()
     : m_PlayerPos(0.0f, 0.0f, 0.0f)
     , m_Life(0)
-	, m_pTracking(nullptr)
 {
 	m_vScale = D3DXVECTOR3(0.001f, 0.001f, 0.001f);
 	m_vPosition = D3DXVECTOR3(0.1f, 1.f, 7.5f);

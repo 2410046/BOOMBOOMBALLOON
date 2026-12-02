@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "CGameObject.h"
 #include "Asset/Sprite/Sprite2D/CSprite2D.h"
+#include <algorithm>
+
 /************************************************************
 *	UIオブジェクトクラス.
 *   スプライト2Dを使用するUIクラス
@@ -45,30 +47,15 @@ public:
     {
         m_Alpha = alpha;
     }
+    //中心から画像のサイズを拡大する
+    void CenterScale();
 protected:
 	//CGameObjectから継承した関数
     //カメラを使用した描画処理を禁止
 	//final : これ以降はoverrideさせない
 	void Draw(const CCamera* pCamera) override final;
-
-    //--------------------------------------
-    // 数字を描画
-    // value      : 表示する数値
-    // Space      : 数字同士の間隔
-    // digitCount : 表示する桁数
-    //--------------------------------------
-	void Number(
-        int value, float Space, int digitCount = 4);
-    //--------------------------------------
-    //数字のカウントアニメーション
-    // TargetScore      : 目標数値
-    // DisplayScore     : 表示数値
-    //--------------------------------------
-    void CountUp(int Targetvalue, int& Displayvalue);
 protected:
 	CSprite2D*	m_pSprite;      //スプライト2D
 	POINTS		m_PatternNo;	//パターン番号(マス目)
 	float       m_Alpha;        //透明度
-	int			m_Patten;		//画像の位置
-    int		    m_NumberCount;  //加算アニメーション
 };

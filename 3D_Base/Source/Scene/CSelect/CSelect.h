@@ -1,9 +1,5 @@
 ﻿#pragma once
 #include "CScene.h"
-#include"CGameObject/CUIObject/SelectUI/CSelectUI.h"
-#include"Scene/SelectText/CSelectText.h"  //選択肢の関数
-#include"CGameObject/CMeshObject/CStaticMeshObject.h"
-#include "CGameObject/CSpriteObject/CSpriteObject.h"
 #include"CGameObject/CMeshObject/CPlayer/CPlayer.h"
 /********************************************************************************
 *	セレクトクラス.
@@ -34,7 +30,7 @@ protected:
     //空関数
     void Sky();
 private:
-    std::unique_ptr<CSpriteObject>		m_pBack;		   //バック画像クラス
+    std::unique_ptr<CUIObject>		m_pBack;		   //バック画像クラス
 
     std::vector<std::unique_ptr<CSelectUI>> m_pSelect;  //選択肢テキストクラス
     std::vector<std::unique_ptr<CUIObject>> m_pActive;  //アクティブプレイヤークラス

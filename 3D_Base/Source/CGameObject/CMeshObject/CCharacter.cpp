@@ -1,12 +1,11 @@
 ﻿#include "CCharacter.h"
-namespace
-{
-
-}
 CCharacter::CCharacter()
 	: m_pCollider   ( nullptr )
 	, m_Speed	    ( 0.1f )
 	, m_Scale       ( 0.f )
+	, m_time		( 0.f )
+	, m_angle		( -1.59f )
+
 {
 }
 
@@ -30,9 +29,9 @@ void CCharacter::UpDown(float& pos)
 	constexpr float Speed = 0.05f;
 	constexpr float rate = 0.3f;
 	// 時間を進める
-	t += Speed;
+	m_time += Speed;
 	// 上下にふわふわ動く
-	pos = 1.f + (float)(sin(t) * rate);
+	pos = 1.f + (float)(sin(m_time) * rate);
 }
 //回転
 bool CCharacter::TurnUpdate(float Speed,float Max,bool Loop)

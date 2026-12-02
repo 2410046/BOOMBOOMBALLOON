@@ -1,7 +1,5 @@
 ﻿#include "CGame.h"
 #include "CGameObject/CUIObject/CTime/CTime.h"		//タイムクラス
-#include "Scene/SelectText/CSelectText.h"               //選択肢の関数
-#include "MathUtility.h"
 
 #include "Collision/CollisionManager/CollisionManager.h"
 #include "CMeshObject/CTracking/CTrackingManager/CTrackingManager.h"
@@ -148,11 +146,11 @@ void CGame::Update()
 			//時間が来たら
 			if (m_Flag || CTime::GetInstance()->MaxTime())
 			{
-				m_Situation = enSituation::Trans;
+				m_Situation = enSituation::Select;
 			}
 		}
 			break;
-		case CGame::Trans:
+		case CGame::Select:
 			//数秒貯めた後TAKEOFF
 			m_pMessage->SetPatternNo(0, 2);
 
@@ -162,15 +160,16 @@ void CGame::Update()
 				//スコアをファイルに保存
 				m_pScores.ResultScore();
 				// フェードアウト開始
-				m_Start = true;
+				m_Situation = enSituation::Trans;
 			}
-	        // シーン遷移
-	         UpdateTransition(false);
+
 			break;
 		default:
 			break;
 	}
 
+	// シーン遷移
+	UpdateTransition(false);
 
 }
 
@@ -284,7 +283,7 @@ void CGame::Next()
 		//スコアをファイルに保存
 		m_pScores.ResultScore();
 		// フェードアウト開始
-		m_Start = true;
+		//m_Start = true;
 	}
 	//--------------------
 	// シーン遷移

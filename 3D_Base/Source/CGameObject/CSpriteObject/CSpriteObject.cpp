@@ -3,7 +3,7 @@
 CSpriteObject::CSpriteObject()
 	: m_pSprite		( nullptr )
 	, m_PatternNo	()
-	, m_Alpha       ( 1.f )
+	, m_Alpha       ( 0.f )
 {
 }
 //デストラクタ

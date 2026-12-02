@@ -1,5 +1,4 @@
 ﻿#include "CTitle.h"   //タイトルクラス
-#include <algorithm>
 // 定数定義
 namespace
 {
@@ -162,7 +161,7 @@ void CTitle::Update()
 		static float m_SlectScale = 0.f;//選択肢のサイズ
 		if (delta_clamp(m_SlectScale += LogoSpeed, 1.f))
 		{
-			m_Situation = enSituation::Trans;
+			m_Situation = enSituation::Select;
 		}
 		//選択肢のサイズを設定
 		for (int i = 0; i < m_pSelect.size(); ++i)
@@ -184,9 +183,9 @@ void CTitle::Update()
 	}
 	//後でマジックナンバーを消して関数制作
 		break;
-	case CTitle::Trans:	 // 選択中
+	case CTitle::Select:	 // 選択中
 		//選択肢の設定
-		Selecter(m_Select, (int)m_pSelect.size(), m_Start);
+		Selecter((int)m_pSelect.size());
 		// 選択中のインデックスに応じてスプライトの表示状態（透明度）を更新		
 		for (int i = 0; i < m_pSelect.size(); ++i)
 		{
@@ -194,12 +193,14 @@ void CTitle::Update()
 			m_pSelect[i]->SelectState(i, m_Select, 0);
 		}
 		Sky();
-		// シーン遷移
-		UpdateTransition();
+
 		break;
 	default:
 		break;
 	}
+
+	// シーン遷移
+	UpdateTransition();
 }
 
 //描画関数

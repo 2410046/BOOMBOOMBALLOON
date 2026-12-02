@@ -1,7 +1,4 @@
 ﻿#include "CRanking.h"
-#include <fstream>
-#include "MathUtility.h"
-#include <algorithm>
 
 //--------------------------------------------------
 // 定数定義
@@ -160,7 +157,7 @@ void CRanking::Draw()
         );
 
         // スコアを描画
-        Number(data.DisplayScore, Space);
+        NumberDraw(data.DisplayScore, Space);
     }
 }
 

@@ -91,7 +91,7 @@ HRESULT CSpriteManager::CreateSprite2D()
 
     CSprite2D::SPRITE_STATE SSUser      = { 30.f, 30.f,500.f, 250.f, 250.f, 250.f };
     CSprite2D::SPRITE_STATE SSMassage   = { 774.f, 241.f,995.f, 920.f, 995.f, 306.f };
-
+    CSprite2D::SPRITE_STATE SSSelectBack = { 1280.f, 720.f, 659.f, 600.f, 659.f, 600.f };
     // スプライトのデータリスト
     Sprite2DData DataList[] =
     {
@@ -105,6 +105,9 @@ HRESULT CSpriteManager::CreateSprite2D()
         { L"TimeArrow",       SSArrow },
         { L"AttackUser",      SSUser },
         { L"Massage",     SSMassage },
+
+        { L"TestSky",     SSSelectBack}, //リザルト
+
         
     };
     // データを登録
@@ -127,10 +130,6 @@ HRESULT CSpriteManager::CreateSprite2D()
 HRESULT CSpriteManager::CreateSprite3D()
 {
     //スプライト構造体
-    CSprite3D::SPRITE_STATE SSBack
-        = { 33.f, 20.f, 33.f, 20.f, 33.f, 20.f };
-    CSprite3D::SPRITE_STATE SSSelectBack
-        = { 18.f, 35.f, 33.f, 20.f, 33.f, 20.f };
     CSprite3D::SPRITE_STATE SSFade
         = { 1289.f, 780.f, 1280.f, 480.f, 33.f, 20.f };
     CSprite3D::SPRITE_STATE SSArrow
@@ -138,7 +137,6 @@ HRESULT CSpriteManager::CreateSprite3D()
     // スプライト3Dのデータリスト
     Sprite3DData DataList[] =
     {
-        { L"TestSky", SSSelectBack}, //リザルト
         { L"Black" , SSFade}, //フェード
         { L"TimeArrow",       SSArrow },
     };

@@ -205,6 +205,9 @@
     <Filter Include="Source\Asset\CAssetManager">
       <UniqueIdentifier>{c075f51e-0421-40cc-b0ee-fa3175f8c8af}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\GameObject\UIObject\Number">
+      <UniqueIdentifier>{b234f8e0-cf96-4529-9163-1c3a1fee75d6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\stdafx.cpp">
@@ -398,6 +401,9 @@
     </ClCompile>
     <ClCompile Include="Source\Asset\CAssetManager\CAssetManager.cpp">
       <Filter>Source\Asset\CAssetManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\CGameObject\CUIObject\Number\Number.cpp">
+      <Filter>Source\GameObject\UIObject\Number</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -610,6 +616,9 @@
     </ClInclude>
     <ClInclude Include="Source\Asset\SoundManager\CSoundManager.h">
       <Filter>Source\Asset\CSound</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\CGameObject\CUIObject\Number\Number.h">
+      <Filter>Source\GameObject\UIObject\Number</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

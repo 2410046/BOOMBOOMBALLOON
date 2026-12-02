@@ -1,9 +1,12 @@
 ﻿#include "CPlayer.h"
 
-#include "Reaction/CReactionApply/CReactionFactory.h"
+#include "Asset/Effect/CEffectPlay.h"
+
 #include "CMeshObject/CTracking/CShot/CShot.h"	    //ショットクラス
 #include "CGameObject/CMeshObject/CCloud/CCloud.h"  //雲クラス
-#include "Asset/Effect/CEffectPlay.h"
+
+
+
 namespace
 {
 	//カプセルのサイズ

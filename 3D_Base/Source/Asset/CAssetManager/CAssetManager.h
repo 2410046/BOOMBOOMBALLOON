@@ -1,6 +1,5 @@
 #pragma once
 #include "Singleton.h"
-#include <string>
 
 #include "Asset/SoundManager/CSoundManager.h"
 #include "Asset/Effect/CEffect.h"

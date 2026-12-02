@@ -1,7 +1,4 @@
 ﻿#pragma once
-#include <vector>
-#include <memory>
-#include "Asset/Sprite/CSpriteManager.h"
 #include "CUIObject/CAttackicon/CAttackIcon.h"	//攻撃アイコン
 /********************************************************************************
 *	アイコンマネージャークラス

@@ -60,7 +60,7 @@ void CScore::Draw()
     // プレイヤーIDに対応した数字の表示パターンを設定
     m_Patten = m_ID;
     // 表示用スコアを描画
-    Number(m_DisplayScore, Space);
+    NumberDraw(m_DisplayScore, Space);
 }
 //スコアの増減
 void CScore::Fluctuation(int point)

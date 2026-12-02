@@ -2,10 +2,10 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "Asset/Sprite/Sprite2D/CSprite2D.h"
 #include "Asset/Sprite/Sprite3D/CSprite3D.h"
-#include <vector>
 #include "Singleton.h"
 /********************************************************************************
 *   スプライトマネージャークラス
@@ -62,4 +62,5 @@ private:
     // スプライト読み込み用データ（ファイル,構造体など）
     std::vector<Sprite2DData> m_2DData;
     std::vector<Sprite3DData> m_3DData;
+
 };

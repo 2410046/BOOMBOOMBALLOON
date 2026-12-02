@@ -1,13 +1,13 @@
 ﻿#pragma once
-#include <Windows.h>
 #include "Asset/CAssetManager/CAssetManager.h"     //アセットマネージャークラス
-#include "Asset/CXInput/CXInput.h"	               //コントローラークラス
 #include "Camera/CCamera.h"                        //カメラクラス
+
 #include "CGameObject/CUIObject/CUIObject.h"       //UIオブジェクトクラス
 #include "CGameObject/CSpriteObject/CFade/CFade.h" //フェードクラス
 #include "CGameObject/CUIObject/SelectUI/CSelectUI.h"
+
 #include "DirectX/CDirectX11.h"
-#include <memory>
+#include "Asset/CXInput/CXInput.h"
 #include <vector>
 
 /********************************************************************************
@@ -35,18 +35,24 @@ public:
     //次に呼ぶシーンの取得
     std::string GetRequestScene() const;
 protected:
+
+	// 選択肢の設定
+    void Selecter(int MaxNo,bool VK=false);
+	// 接続中のコントローラー番号を取得
+	int GetControlPadNo();
+
     //シーンごとの場面
     enum enSituation
     {
         Ready,
         Main,
+        Select,
         Trans,
     };
     // シーン遷移更新
     void UpdateTransition(bool UseSelect = true);
 protected:
     int         m_Select;       //選択No
-    bool        m_Start;        //選択決定
     std::wstring m_BGM;         //BGM
     enSituation m_Situation;    //シーンの状態
 

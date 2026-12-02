@@ -1,7 +1,6 @@
 ﻿#pragma once
 #include "CGameObject/CGameObject.h"
 #include "Asset/Mesh/SkinMesh/CSkinMesh.h"
-#include "Asset/Mesh/CMeshManager.h"
 /************************************************************
 *	スキンメッシュオブジェクトクラス.
 *   スキンメッシュを使用するゲームオブジェクト

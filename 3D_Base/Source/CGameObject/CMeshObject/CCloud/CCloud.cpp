@@ -1,7 +1,4 @@
 #include "CCloud.h"
-#include "MathUtility.h"
-#include <algorithm>
-#include "Collision/CollisionManager/CollisionManager.h"
 
 namespace
 {
@@ -37,18 +34,18 @@ CCloud::~CCloud()
 void CCloud::Update()
 {
 	// 時間を進める
-	t += m_Speed;
+	m_time += m_Speed;
 
 	if (m_Animation)
 	{
 		m_Speed = 0.1f;
 		// 雲のサイズをサイン波で変化させる
-		m_Scale = 1.f + (float)(sin(t) * 0.1f);
+		m_Scale = 1.f + (float)(sin(m_time) * 0.1f);
 		
 		if (delta_clamp(m_Count += 1.f, 50.f))
 		{
 			m_Animation = false;
-			t = 0.f;
+			m_time = 0.f;
 			m_Count = 0;
 		};
 	}
@@ -56,7 +53,7 @@ void CCloud::Update()
 	{
 		m_Speed = 0.05f;
 		// 雲のサイズをサイン波で変化させる
-		m_Scale = 1.f + (float)(sin(t) * 0.02f);
+		m_Scale = 1.f + (float)(sin(m_time)* 0.02f);
 	}
 	m_vScale = D3DXVECTOR3(m_Scale * 0.06f, m_Scale * 0.06f, m_Scale * 0.07f);
 

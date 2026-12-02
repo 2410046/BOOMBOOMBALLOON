@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "CGameObject/CUIObject/CUIObject.h"
+#include "CGameObject/CUIObject/Number/Number.h"
 /********************************************************************************
 *	スコアクラス
 *   スコアの計算や表示を行う
 **/
 class CScore
-	:public CUIObject//UIオブジェクトクラス継承
+	:public Number//UIオブジェクトクラス継承
 {
 public:
 	//コンストラクタ

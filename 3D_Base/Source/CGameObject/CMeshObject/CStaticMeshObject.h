@@ -1,9 +1,7 @@
 ﻿#pragma once
 #include "CGameObject.h"
 #include "Asset/Mesh/StaticMesh/CStaticMesh.h"
-#include "Asset/Effect/CEffect.h"
-#include "Collision/CollisionListener/CollisionListener.h"
-#include "Collision/CreateCollider/CreateCollider.h"
+
 
 /************************************************************
 *	スタティックメッシュオブジェクトクラス.

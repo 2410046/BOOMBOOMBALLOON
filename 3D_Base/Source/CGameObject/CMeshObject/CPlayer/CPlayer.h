@@ -1,8 +1,8 @@
 ﻿#pragma once
 #include "CMeshObject/CCharacter.h"
-#include "Global.h"
-#include "Asset/CXInput/CXInput.h"
 #include "CCount/CCount.h"
+#include "Reaction/CReactionApply/CReactionFactory.h"
+#include "Asset/CXInput/CXInput.h"
 
 /********************************************************************************
 * プレイヤークラス

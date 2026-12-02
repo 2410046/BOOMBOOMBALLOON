@@ -1,5 +1,4 @@
 #pragma once
-
 #include "CGameObject/CMeshObject/CCharacter.h"
 
 /*********************************************************

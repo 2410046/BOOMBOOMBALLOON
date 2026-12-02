@@ -1,5 +1,4 @@
 #include "CShot.h"
-#include "Reaction/CReactionApply/CReactionFactory.h"
 namespace
 {
 	//当たり判定

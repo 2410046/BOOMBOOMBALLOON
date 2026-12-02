@@ -1,8 +1,5 @@
 ﻿#pragma once
 #include "CGameObject.h"
-#include <stdio.h>
-
-#include "Asset/Sprite/CSpriteManager.h"
 #include "Asset/Sprite/Sprite3D/CSprite3D.h"
 /************************************************************
 *	スプライトオブジェクトクラス.

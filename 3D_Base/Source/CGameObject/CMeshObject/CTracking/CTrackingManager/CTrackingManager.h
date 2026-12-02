@@ -1,21 +1,14 @@
 #pragma once
-
-class CPlayer;
-/********************************************************************************
-* 追跡クラス
-* プレイヤーの座標と方向を取得
-*
-**/
-#pragma once
-
 #include <memory>
 #include <vector>
 
 #include "CMeshObject/CTracking/CTracking.h"
 #include "Singleton.h"
 /********************************************************************************
-* トラッキングマネージャー
-********************************************************************************/
+* 追跡クラス
+* プレイヤーの座標と方向を取得
+*
+**/
 class CTrackingManager
     :public Singleton<CTrackingManager>
 {

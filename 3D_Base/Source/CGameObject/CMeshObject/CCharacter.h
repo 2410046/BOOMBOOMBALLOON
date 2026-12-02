@@ -1,8 +1,10 @@
 ﻿#pragma once
 #include "CGameObject/CMeshObject/CStaticMeshObject.h"
-#include "Reaction/CReaction.h"
+
 #include "Collision/CreateCollider/CreateCollider.h"
 #include "Collision/CollisionManager/CollisionManager.h"
+#include "Collision/CollisionListener/CollisionListener.h"
+
 #include "IDData.h"
 #include "MathUtility.h"
 /**************************************************
@@ -36,8 +38,9 @@ protected:
 protected:
 	std::shared_ptr<CollisionBase> m_pCollider; // 当たり判定情報
 
+
 	float	m_Speed;	//移動速度
-	float   t = 0.f;
-	float   m_Scale;
-	float   m_angle = -1.59f;
+	float   m_time;		//時間
+	float   m_Scale;	//サイズ
+	float   m_angle;    //オブジェクトのアングル
 };

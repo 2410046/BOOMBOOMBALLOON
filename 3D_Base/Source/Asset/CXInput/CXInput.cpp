@@ -161,6 +161,33 @@ bool CXInput::IsControllerConnected(int no)
 	// 接続してないと ERROR_DEVICE_NOT_CONNECTED が返る
 	return (result == ERROR_SUCCESS);
 }
+// 接続中のコントローラー番号を取得
+int CXInput::GetControlPadNo()
+{
+	static int ControlPadNo = -1;
+
+	// 操作担当が未決定、または切断された場合
+	if (ControlPadNo == -1 ||
+		!CXInput::GetInstance(ControlPadNo)
+		->IsControllerConnected(ControlPadNo))
+	{
+		ControlPadNo = -1;
+
+		// 接続中のコントローラーを探す
+		for (int i = 0; i < 4; i++)
+		{
+			CXInput* pad = CXInput::GetInstance(i);
+			//コントローラーは接続されているか
+			if (pad->IsControllerConnected(i))
+			{
+				ControlPadNo = i;
+				break;
+			}
+		}
+	}
+
+	return ControlPadNo;
+}
 
 //-------------------------------------------------.
 //	キー入力の更新.
