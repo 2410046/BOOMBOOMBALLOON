@@ -47,8 +47,16 @@ public:
     {
         m_Alpha = alpha;
     }
+    //--------------------------------
     //中心から画像のサイズを拡大する
-    void CenterScale();
+    // pos         : 座標
+    // m_MoveScale : 拡大率
+    // MaxScale    : 最大拡大率
+    // Speed       : 拡大速度
+    //------------------------------
+    bool CenterScale(
+        D3DXVECTOR3 pos, float& m_MoveScale,
+        float MaxScale, float Speed = 0.01f);
 protected:
 	//CGameObjectから継承した関数
     //カメラを使用した描画処理を禁止

@@ -104,6 +104,11 @@ public:
 	}
 	//最大パターン数(マス目)を取得
 	POINTS GetPatternMax() const { return m_PatternMax; }
+
+	SPRITE_STATE& GetSpriteState()
+	{
+		return m_SpriteState; // 内部状態への参照を返す
+	}
 	//クォータニオンの回転.
 private:
 	ID3D11VertexShader*		m_pVertexShader;	//頂点シェーダ.

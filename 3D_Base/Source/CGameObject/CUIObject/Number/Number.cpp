@@ -5,6 +5,7 @@ Number::Number()
 	: m_Patten      ( 0 )
 	, m_Scale       ( 1.f )
 	, m_NumberCount	( 0 )
+	, m_RankCount	( 0 )
 {
 
 }

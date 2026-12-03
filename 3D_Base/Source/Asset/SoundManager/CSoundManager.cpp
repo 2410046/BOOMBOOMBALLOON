@@ -30,6 +30,11 @@ bool CSoundManager::Load(HWND hWnd)
 		{ _T("SE\\PlayerHit")    },
 		{ _T("SE\\Select")       },
 		{ _T("SE\\Shot")         },
+
+		{ _T("SE\\1st")         },
+		{ _T("SE\\2st")         },
+		{ _T("SE\\3st")         },
+		{ _T("SE\\4st")         },
 	};
 	// 配列の要素数を取得
 	int list_max = sizeof(path) / sizeof(path[0]);

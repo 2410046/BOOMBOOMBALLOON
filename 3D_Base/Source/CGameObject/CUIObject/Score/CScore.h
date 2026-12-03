@@ -27,8 +27,6 @@ private:
 	int         m_Score;		  //スコア
 	int         m_DisplayScore;   //表示用スコア（カウントアップ）
 	int         m_PrevScore;      //前フレームのスコア（スコア変化の検知用）
-
-	float       m_Scale;        // 現在のスケール（表示サイズ）
 	float       m_TargetScale;  // 目標描画スケール（アニメーションの到達サイズ）
 
 };

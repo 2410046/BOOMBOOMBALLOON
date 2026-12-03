@@ -30,5 +30,6 @@ protected:
     int			m_Patten;		  //画像の位置
     int		    m_NumberCount;    //加算アニメーション
 	float       m_Scale;		  //サイズ
+    int         m_RankCount;      //数字のカウント
 
 };

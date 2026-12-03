@@ -107,7 +107,7 @@ void CGame::Update()
 {
 	switch (m_Situation)
 	{
-		case CGame::Ready:
+		case enSituation::Ready:
 			if (m_pPlayer.Spawn())
 			{
 				//TAKEOFF
@@ -123,7 +123,7 @@ void CGame::Update()
 			}
 			m_Balloon.Spawn();
 			break;
-		case CGame::Main:
+		case enSituation::Main:
 		{
 			CTime::GetInstance()->Update();
 
@@ -150,7 +150,7 @@ void CGame::Update()
 			}
 		}
 			break;
-		case CGame::Select:
+		case enSituation::Select:
 			//数秒貯めた後TAKEOFF
 			m_pMessage->SetPatternNo(0, 2);
 

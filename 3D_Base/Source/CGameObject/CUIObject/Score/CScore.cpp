@@ -23,7 +23,6 @@ namespace
 CScore::CScore()
     : m_Score        ( 0 )
     , m_DisplayScore ( m_Score )   
-    , m_Scale        ( 1.f )
     , m_TargetScale  ( 1.f ) 
     , m_PrevScore    ( 0 )     
 {

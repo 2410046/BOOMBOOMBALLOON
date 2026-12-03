@@ -49,8 +49,6 @@ protected:
     void ConfirmRank(int playerID);
 private:
     std::vector<enData> m_ScoreList;      //スコアリスト
-    // 順位確定済みのプレイヤー数
-    int m_ConfirmCount = 0;
 
     int m_RankID[4] = { 0, 1, 2, 3 };
 };

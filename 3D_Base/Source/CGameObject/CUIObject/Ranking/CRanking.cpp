@@ -87,7 +87,7 @@ void CRanking::Update()
     //--------------------------------------------------
 
     // '1'キーを押した,または2位のスコアが決定した場合のカウントアップをスキップする
-    if (GetAsyncKeyState('1') & 0x0001||m_Count >= 3)
+    if (GetAsyncKeyState('1') & 0x0001|| m_RankCount >= 3)
     {
         // 全プレイヤーの表示スコアを最終スコアにする
         for (auto& data : m_ScoreList)
@@ -125,9 +125,7 @@ void CRanking::Update()
     CUIObject::Update();
 }
 
-//--------------------------------------------------
 // 描画処理
-//--------------------------------------------------
 void CRanking::Draw()
 {
     //--------------------------------------------------
@@ -150,11 +148,8 @@ void CRanking::Draw()
         m_Patten = data.ID;
 
         // 順位に応じた表示位置
-        m_vPosition = D3DXVECTOR3(
-            BaseX + rankIndex * RawX,
-            BaseY,
-            0.f
-        );
+        m_vPosition =
+            D3DXVECTOR3( BaseX + rankIndex * RawX,BaseY,0.f);
 
         // スコアを描画
         NumberDraw(data.DisplayScore, Space);
@@ -167,9 +162,9 @@ void CRanking::Draw()
 void CRanking::ConfirmRank(int playerID)
 {
     // 順位が確定したプレイヤーの配置先
-    int target = 3 - m_ConfirmCount;
+    int target = 3 - m_RankCount;
 
-    if (m_ConfirmCount >= Rank_Max)
+    if (m_RankCount >= Rank_Max)
         return;
 
     // 確定したプレイヤーIDを探す
@@ -200,7 +195,7 @@ void CRanking::ConfirmRank(int playerID)
     m_RankID[target] = id;
 
     // 順位確定人数を加算
-    ++m_ConfirmCount;
+    ++m_RankCount;
 }
 // 順位確定処理
 // all : true = 全員確定 / false = 1人だけ確定
@@ -222,10 +217,8 @@ void CRanking::ConfirmRanking(bool all)
 
         // 順位確定済みの状態にする
         data.CoundEnd = true;
-
-        // 順位確定数をカウント
-        m_Count++;
-
+        std::wstring str = std::to_wstring(m_Count+1);
+        CSoundManager::GetInstance()->PlaySE(_T("SE\\") + str + _T("st"));
         // 通常時は1人だけ確定
         if (!all) break;
     }
@@ -243,12 +236,7 @@ int CRanking::GetRankIndex(int playerID) const
 
     return -1;
 }
-
-
-
-//--------------------------------------------------
 // 順位の取得
-//--------------------------------------------------
 int CRanking::GetRank(int index) const
 {
     // リストの先頭は1位
@@ -283,8 +271,7 @@ bool CRanking::GetCountEnd(int index) const
 void CRanking::Reset()
 {
     m_ScoreList.clear();
-    m_ConfirmCount = 0;
-    m_Count = 0;
+    m_RankCount = 0;
     for (int i = 0; i < Rank_Max; ++i)
     {
         m_RankID[i] = i;

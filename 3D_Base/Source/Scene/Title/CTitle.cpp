@@ -14,8 +14,6 @@ namespace
 	constexpr int SellCount = 2;            //選択肢の数
 
 	constexpr int   LogoCount = 3;          //ロゴの数
-	constexpr float LogoSpeed = 0.01f;      //ロゴの速度
-	constexpr float LogoScale = 0.8f;       //ロゴのサイズ
 
 	// ロゴの画像サイズ
 	constexpr float Width = 804.f;
@@ -128,62 +126,52 @@ void CTitle::Update()
 
 	switch (m_Situation)
 	{
-	case CTitle::Ready:
+	case enSituation::Ready:
 	{  
-		static float m_LogoScale = 0.f;//ロゴの拡大率
-		// ロゴを動かす
-		if (delta_clamp(m_LogoScale += LogoSpeed, LogoScale))
-		{
-			m_Situation = CTitle::Main;
-		}
-
+		//ロゴの目標サイズ
+		constexpr float MaxScale = 0.8f;       
+		//ロゴの拡大率
+		static float m_LogoScale = 0.f;
+		//拡大速度
+		constexpr float ScaleSpeed = 0.003f;
 		// ロゴの拡大率を設定
 		for (int i = 0; i < m_pLogo.size(); ++i)
 		{
-			// 拡大率
-			const float Scale = m_LogoScale;
-			constexpr float half = 2.f;
 			// 拡大時に中心を維持するための座標補正
 			D3DXVECTOR3 Pos = Logo_Pos[i];
 
-			Pos.x += Width * (LogoScale - Scale) / half;
-			Pos.y += Height * (LogoScale - Scale) / half;
-
-			// 座標と拡大率を設定
-			m_pLogo[i]->SetPosition(Pos);
-			m_pLogo[i]->SetScale(Scale, Scale, 0.f);
+			if (m_pLogo[i]->CenterScale(Pos, m_LogoScale, MaxScale, ScaleSpeed))
+			{
+				m_Situation = enSituation::Main;
+			}
 		}
 	}
 		break;
-	case CTitle::Main:
+	case enSituation::Main:
 	{
 		//選択肢のサイズを上げる
 		static float m_SlectScale = 0.f;//選択肢のサイズ
-		if (delta_clamp(m_SlectScale += LogoSpeed, 1.f))
-		{
-			m_Situation = enSituation::Select;
-		}
+		//選択肢の目標サイズ
+		constexpr float MaxScale = 1.f;
+
 		//選択肢のサイズを設定
 		for (int i = 0; i < m_pSelect.size(); ++i)
 		{
 			// 拡大率
 			const float Scale = m_SlectScale;
-			constexpr float half = 2.f;
 			// 拡大時に中心を維持するための座標補正
 			D3DXVECTOR3 Pos 
 				= m_pSelect[i]->GetBasePosition();
 
-			Pos.x += 360.f * (1.f - Scale) / half;
-			Pos.y += 64.f * (1.f - Scale) / half;
-
-			// 座標と拡大率を設定
-			m_pSelect[i]->SetPosition(Pos);
-			m_pSelect[i]->SetScale(Scale, Scale, 0.f);
+			if (m_pSelect[i]->CenterScale(Pos, m_SlectScale, MaxScale))
+			{
+				m_Situation = enSituation::Select;
+			}
 		}
 	}
 	//後でマジックナンバーを消して関数制作
 		break;
-	case CTitle::Select:	 // 選択中
+	case enSituation::Select:	 // 選択中
 		//選択肢の設定
 		Selecter((int)m_pSelect.size());
 		// 選択中のインデックスに応じてスプライトの表示状態（透明度）を更新		
