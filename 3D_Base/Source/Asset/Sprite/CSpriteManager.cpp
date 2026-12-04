@@ -92,6 +92,8 @@ HRESULT CSpriteManager::CreateSprite2D()
     CSprite2D::SPRITE_STATE SSUser      = { 30.f, 30.f,500.f, 250.f, 250.f, 250.f };
     CSprite2D::SPRITE_STATE SSMassage   = { 774.f, 241.f,995.f, 920.f, 995.f, 306.f };
     CSprite2D::SPRITE_STATE SSSelectBack = { 1280.f, 720.f, 659.f, 600.f, 659.f, 600.f };
+    CSprite2D::SPRITE_STATE SSFade       = { 100.f,100.f,400.f,100.f,100.f,100.f };
+    CSprite2D::SPRITE_STATE SSFades       = { 100.f,100.f,93.f,92.f,93.f,92.f };
     // スプライトのデータリスト
     Sprite2DData DataList[] =
     {
@@ -107,6 +109,7 @@ HRESULT CSpriteManager::CreateSprite2D()
         { L"Massage",     SSMassage },
 
         { L"TestSky",     SSSelectBack}, //リザルト
+        { L"Fades",        SSFades},
 
         
     };

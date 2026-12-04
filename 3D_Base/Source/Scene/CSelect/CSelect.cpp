@@ -165,7 +165,7 @@ void CSelect::Draw()
 	}
 
 	//フェードの描画
-	CFade::GetInstance()->Draw(camera);
+	//CFade::GetInstance()->Draw();
 
 }
 
@@ -207,19 +207,27 @@ void CSelect::PlayerActive()
 			// i + 1 はプレイヤー番号（P1～P4）
 			m_pActive[i]->SetPatternNo(0, i + 1);
 
-			float posY = m_pPlayer[i]->GetPosition().y;
+			// 拡大時に中心を維持するための座標補正
+			D3DXVECTOR3 Pos
+				= m_pPlayer[i]->GetPosition();
 			//プレイヤーを動かす
-			m_pPlayer[i]->UpDown(posY);
+			m_pPlayer[i]->UpDown(Pos.y);
+			m_pPlayer[i]->SetPosition(Pos);
 		}
 		else
 		{
+			//回転
+			m_pPlayer[i]->TurnUpdate(
+				0.1f, D3DX_PI * 2.0f,true);
 			//回転
 			// 接続されていないプレイヤーをCOM
 			m_pActive[i]->SetPatternNo(0, 0);
 
 		}
 
+
 	}
+
 	// 接続されているコントローラー数を
 	// プレイする人数として設定
 	pPad->SetPadID(m_PadCount);

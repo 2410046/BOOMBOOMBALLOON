@@ -87,23 +87,23 @@ void CRanking::Update()
     //--------------------------------------------------
 
     // '1'キーを押した,または2位のスコアが決定した場合のカウントアップをスキップする
-    if (GetAsyncKeyState('1') & 0x0001|| m_RankCount >= 3)
-    {
-        // 全プレイヤーの表示スコアを最終スコアにする
-        for (auto& data : m_ScoreList)
-        {
-            data.DisplayScore = data.MyScore;
-        }
+    //if (GetAsyncKeyState('1') & 0x0001|| m_RankCount >= 3)
+    //{
+    //    // 全プレイヤーの表示スコアを最終スコアにする
+    //    for (auto& data : m_ScoreList)
+    //    {
+    //        data.DisplayScore = data.MyScore;
+    //    }
 
-        // 全プレイヤーの順位を確定
-        ConfirmRanking(true);
+    //    // 全プレイヤーの順位を確定
+    //    ConfirmRanking(true);
 
-        // 基底クラスの更新処理を実行
-        CUIObject::Update();
+    //    // 基底クラスの更新処理を実行
+    //    CUIObject::Update();
 
-        // 通常のカウントアップ処理を行わずに終了
-        return;
-    }
+    //    // 通常のカウントアップ処理を行わずに終了
+    //    return;
+    //}
 
         // 数値のカウントアップアニメーション
         for (auto& data : m_ScoreList)
@@ -214,11 +214,14 @@ void CRanking::ConfirmRanking(bool all)
 
         // プレイヤーの順位に応じて表示位置を確定
         ConfirmRank(data.ID);
+        //ランキングに応じてSE
+        std::wstring str = std::to_wstring(GetRank(i));
+        CSoundManager::GetInstance()->SetVolume(_T("SE\\") + str + _T("st"),1000);
+        CSoundManager::GetInstance()->PlaySE(_T("SE\\") + str + _T("st"));
 
         // 順位確定済みの状態にする
         data.CoundEnd = true;
-        std::wstring str = std::to_wstring(m_Count+1);
-        CSoundManager::GetInstance()->PlaySE(_T("SE\\") + str + _T("st"));
+
         // 通常時は1人だけ確定
         if (!all) break;
     }

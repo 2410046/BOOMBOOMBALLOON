@@ -32,4 +32,6 @@ private:
     std::vector<std::unique_ptr<CSelectUI>> m_pSelect;  //選択肢テキストクラス
     std::vector<std::unique_ptr<CUIObject>> m_pLogo;    //タイトルロゴクラス
     float                                   m_angle;
+    //ロゴの拡大率
+    float m_LogoScale = 0.7f;
 };

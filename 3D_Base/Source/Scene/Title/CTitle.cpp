@@ -130,8 +130,7 @@ void CTitle::Update()
 	{  
 		//ロゴの目標サイズ
 		constexpr float MaxScale = 0.8f;       
-		//ロゴの拡大率
-		static float m_LogoScale = 0.f;
+
 		//拡大速度
 		constexpr float ScaleSpeed = 0.003f;
 		// ロゴの拡大率を設定
@@ -140,7 +139,8 @@ void CTitle::Update()
 			// 拡大時に中心を維持するための座標補正
 			D3DXVECTOR3 Pos = Logo_Pos[i];
 
-			if (m_pLogo[i]->CenterScale(Pos, m_LogoScale, MaxScale, ScaleSpeed))
+			if (m_pLogo[i]->CenterScale(
+				Pos, m_LogoScale, MaxScale, ScaleSpeed))
 			{
 				m_Situation = enSituation::Main;
 			}
@@ -203,7 +203,8 @@ void CTitle::Draw()
 	//背景の描画
 	m_pSky->Draw(camera);
 
-	CDirectX11::GetInstance()->SetDepth(false);
+ CDirectX11::GetInstance()->SetDepth(false);
+
 	for (size_t i = 0; i < m_pLogo.size(); ++i)
 	{
 		m_pLogo[i]->Draw();
@@ -219,10 +220,11 @@ void CTitle::Draw()
 		}
 	}
 
-	//フェードの描画
-	CFade::GetInstance()->Draw(camera);
 
 	CDirectX11::GetInstance()->SetDepth(true);
+
+	//フェードの描画
+	CFade::GetInstance()->Draw();
 
 }
 //スカイの動作

@@ -15,7 +15,7 @@ namespace
 
     const int SCORE_[] =
     {
-         20,70,33,1110
+         20,70,33,110
     };
     // スコアの最大数
     constexpr int Max = 4;

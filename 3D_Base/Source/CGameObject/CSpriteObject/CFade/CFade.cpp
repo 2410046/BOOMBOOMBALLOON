@@ -1,11 +1,15 @@
 ﻿#include "CFade.h"
-#include <algorithm>
+#include "MathUtility.h"
 
 //コンストラクタ
 CFade::CFade()
+    : m_Scale ( 0.f )
 {
+ //  m_Alpha = 0.f;
     //スプライトを接続
-    AttachSprite(*CAssetManager::GetSprite3D(L"Black"));
+    AttachSprite(*CAssetManager::GetSprite2D(L"Fades"));
+    m_vPosition = D3DXVECTOR3(0.f,0.f,0.f);
+    SetScale(0.f, 0.f, 0.f);
   
 }
 //デストラクタ
@@ -15,37 +19,32 @@ CFade::~CFade()
 //動作関数
 void CFade::Update()
 {
-    CSpriteObject::Update();
+    CUIObject::Update();
 }
 //描画関数
-void CFade::Draw(const CCamera* pCamera)
+void CFade::Draw()
 {
     //a値を設定
-    m_pSprite->SetAlpha(m_Alpha);
-    CSpriteObject::Draw(pCamera);
+  // m_pSprite->SetAlpha(m_Alpha);
+    CUIObject::Draw();
 }
 //透明度初期化
 void CFade::Reset()
 {
-     m_Alpha = 0.f; 
+     //m_Alpha = 0.f; 
 }
 //フェードアウト
 bool CFade::FadeOut()
 {
     ////フェードの
-    constexpr float Fade_Speed = 0.01f; //進行速度
+    constexpr float Fade_Speed = 0.1f; //進行速度
 
-    constexpr float Max_Fade   = 1.f;   //最大
-    //フェードアウト進行中(徐々に暗くなる)
-//a値を増やす
-    m_Alpha = std::clamp(m_Alpha + Fade_Speed, 0.f, Max_Fade);
+    constexpr float MaxScale = 15.f;   //最大
 
-    bool m_Finish = (m_Alpha >= 1.f);
-    //フェードアウトが完了したら
-    if (m_Finish == true)
-    {
-        Reset();//リセット
-    }
+    D3DXVECTOR3 Pos = D3DXVECTOR3(0.f, 0.f, 0.f);
+    //フェードアウト進行中(徐々に大きくなる
+ 
+    bool m_Finish = CenterScale(Pos, m_Scale, MaxScale, 0.3f);
     //フラグを返す
     return m_Finish;
 

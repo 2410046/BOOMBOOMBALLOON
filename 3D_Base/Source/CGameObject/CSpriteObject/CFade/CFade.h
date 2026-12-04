@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "CGameObject/CSpriteObject/CSpriteObject.h"
+#include "CGameObject/CUIObject/CUIObject.h"
 #include "Singleton.h"
 /********************************************************************************
 *	フェードクラス
 **/
 class CFade
-    :public CSpriteObject,public Singleton<CFade>  //スプライトオブジェクト継承
+    :public CUIObject,public Singleton<CFade>  //スプライトオブジェクト継承
 {
 private:
     //シングルトン
@@ -17,11 +17,13 @@ public:
     //動作関数
     void Update() override;
     //描画関数
-    void Draw(const CCamera* pCamera) override;
+    void Draw() override;
     //透明度初期化
     void Reset();
     //フェードアウト
     bool FadeOut();
+private:
+    float m_Scale;
 };
 
 
