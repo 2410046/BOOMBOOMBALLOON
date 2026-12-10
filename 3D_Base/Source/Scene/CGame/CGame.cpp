@@ -60,14 +60,6 @@ HRESULT CGame::LoadData()
 	m_pSky->AttachMesh(*CAssetManager::GetStatic(L"Sky\\Sky1"));
 	//座標の読み込み
 	m_pSky->SetPosition(Sky_Pos);
-	D3DXQUATERNION quaternion;
-
-	D3DXQuaternionRotationYawPitchRoll(
-		&quaternion,
-		-D3DX_PI / 1.99f,  // 左90度
-		0.0f,
-		0.0f);
-	m_pSky->SetQuaternion(quaternion);
 
 	//タイムUIクラス
 	m_pTimeUI->AttachSprite(

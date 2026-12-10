@@ -30,7 +30,7 @@ namespace
 //コンストラクタ.
 CTitle::CTitle()
 	: CScene()
-	, m_angle    (-1.59f)
+	, m_LogoScale( 0.7f )
 {
 		//BGM設定
 	m_BGM = L"BGM\\Title";
@@ -96,15 +96,6 @@ HRESULT CTitle::LoadData()
 	m_pSky->AttachMesh(
 		*CAssetManager::GetStatic(L"Sky\\TitleSky"));
 
-	D3DXQUATERNION quaternion;
-
-	D3DXQuaternionRotationYawPitchRoll(
-		&quaternion,
-		-D3DX_PI / 1.99f,  // 左90度３．ｆ
-		0.0f,
-		0.0f);
-
-	m_pSky->SetQuaternion(quaternion);
 	// カメラの座標や角度の設定
 	CCamera::GetInstance()->SetCamera(Camera_Pos, Look_Pos);
 	//ライトの設定
@@ -169,7 +160,6 @@ void CTitle::Update()
 			}
 		}
 	}
-	//後でマジックナンバーを消して関数制作
 		break;
 	case enSituation::Select:	 // 選択中
 		//選択肢の設定
@@ -180,8 +170,8 @@ void CTitle::Update()
 			//選択されたときの状態
 			m_pSelect[i]->SelectState(i, m_Select, 0);
 		}
-		Sky();
-
+		//スカイを回転させる
+		m_pSky->TurnUpdate(-0.001f,true);
 		break;
 	default:
 		break;
@@ -226,28 +216,4 @@ void CTitle::Draw()
 	//フェードの描画
 	CFade::GetInstance()->Draw();
 
-}
-//スカイの動作
-void CTitle::Sky()
-{
-	//縦に動きながら、横にゆっくり回転
-	constexpr float YSpeed = 0.001f;
-	constexpr float XSpeed = 0.01f;
-	constexpr float MaxAngle = D3DX_PI / 2.0f;
-	if (m_angle >= MaxAngle)
-	{
-		m_angle = 0;
-	}
-	D3DXQUATERNION Quaternion;
-	m_angle -= YSpeed; // 回転速度
-
-	D3DXQuaternionRotationYawPitchRoll(
-		&Quaternion,
-		m_angle,
-		0.f,
-		0.0f);
-	m_pSky->SetQuaternion(Quaternion);
-	float posY = m_pSky->GetPosition().y;
-	//プレイヤーを動かす
-	m_pSky->UpDown(posY);
 }

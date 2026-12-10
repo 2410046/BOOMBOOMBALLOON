@@ -24,14 +24,10 @@ public:
     //描画関数
     void    Draw()     override;
 private:
-    //スカイの動作
-    void    Sky();
-private:
     //スプライトオブジェクト
     std::unique_ptr<CCharacter>		        m_pSky;		//スカイクラス
     std::vector<std::unique_ptr<CSelectUI>> m_pSelect;  //選択肢テキストクラス
     std::vector<std::unique_ptr<CUIObject>> m_pLogo;    //タイトルロゴクラス
-    float                                   m_angle;
     //ロゴの拡大率
-    float m_LogoScale = 0.7f;
+    float                                   m_LogoScale;
 };

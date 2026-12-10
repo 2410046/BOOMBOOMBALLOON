@@ -7,6 +7,8 @@ CCharacter::CCharacter()
 	, m_angle		( -1.59f )
 
 {
+	//クオータニオンの初期化
+	InitQuotanion();
 }
 
 CCharacter::~CCharacter()
@@ -53,6 +55,19 @@ bool CCharacter::TurnUpdate(float Speed,float Max,bool Loop)
 		0.f);
 
 	return (m_angle >= Max);
+}
+//クオータニオンの初期化
+void CCharacter::InitQuotanion(float Angle)
+{
+	D3DXQUATERNION quaternion;
+
+	D3DXQuaternionRotationYawPitchRoll(
+		&quaternion,
+		D3DX_PI / Angle,  // 左90度３．ｆ-wotoru
+		0.0f,
+		0.0f);
+
+	m_vQuaternion = quaternion;
 }
 
 //クオータニオン対応

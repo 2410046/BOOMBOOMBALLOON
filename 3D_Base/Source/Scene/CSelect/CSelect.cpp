@@ -114,23 +114,32 @@ void CSelect::Update()
 	//BGMをループ再生する
 	CSoundManager::PlayLoop(m_BGM);
 
-	//選択肢の設定
-	Selecter((int)m_pSelect.size(), true);
-	//--------------------
-	   // 選択中
-	   //--------------------
-		// 選択中のインデックスに応じてスプライトの表示状態（透明度）を更新		
-	for (int i = 0; i < m_pSelect.size(); ++i)
-	{
-		//選択されたときの状態
-		m_pSelect[i]->SelectState(i, m_Select, 2);
-	}
 
 	//プレイヤーの人数選択
 	PlayerActive();
 
 	Sky();
+	//switch (m_Situation)
+	//{
+	//case CScene::Ready:
 
+	//	break;
+	//case CScene::Main:
+	//	break;
+	//case CScene::Select:
+
+	//	break;
+	//default:
+	//	break;
+	//}
+	//選択肢の設定
+	Selecter((int)m_pSelect.size(), true);
+	// 選択中のインデックスに応じてスプライトの表示状態（透明度）を更新		
+	for (int i = 0; i < m_pSelect.size(); ++i)
+	{
+		//選択されたときの状態
+		m_pSelect[i]->SelectState(i, m_Select, 2);
+	}
 	// シーン遷移
 	UpdateTransition();
 
@@ -178,6 +187,8 @@ void CSelect::PlayerActive()
 	// 操作対象となるプレイヤー番号
 	// 0番コントローラーを使用
 	static constexpr int Player_Index = 0;
+	//プレイヤーの角度
+	constexpr float Angle = 1.99f;
 
 	// XInputのシングルトンからゲームパッドを取得
 	CXInput* pPad = CXInput::GetInstance(Player_Index);
@@ -193,6 +204,8 @@ void CSelect::PlayerActive()
 		{
 			// 接続されているコントローラー数を加算
 			m_PadCount++;
+			//クオータニオンの初期化
+			m_pPlayer[i]->InitQuotanion(Angle);
 		}
 	}
 

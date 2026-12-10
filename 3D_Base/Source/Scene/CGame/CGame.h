@@ -47,6 +47,5 @@ private:
 	CIconManager    m_pIcon;             //アイコン
 private:
 	int   m_PadButton[2] = { -1, -1 }; // コントローラーが押しているボタン(0:Pad0, 1:Pad1)
-	float m_angle = -1.59f;
 	float m_scale;
 };

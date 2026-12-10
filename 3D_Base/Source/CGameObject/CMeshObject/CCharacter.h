@@ -27,12 +27,15 @@ public:
 	//オブジェクトを回転
 	bool TurnUpdate(
 		float Speed = 0.1f,float Max = D3DX_PI * 2.0f,bool Loop=false);
+	//クオータニオンの初期化
+	void InitQuotanion(float Angle = -1.99f);
 protected:
 	//当たり判定情報を取得
 	const std::shared_ptr<CollisionBase>& GetCollider() const
 	{
 		return m_pCollider;
 	}
+
     //クオータニオン対応
     void Quotanion(D3DXVECTOR3 moveDir);
 protected:
