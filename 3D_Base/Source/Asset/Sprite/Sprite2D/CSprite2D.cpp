@@ -51,10 +51,13 @@ HRESULT CSprite2D::Init(
 	{
 		return E_FAIL;
 	}
-	//テクスチャ作成.
-	if( FAILED( CreateTexture( lpFileName ) ) )
+	//通常画像の場合のみテクスチャを読み込む
+	if (lpFileName != nullptr)
 	{
-		return E_FAIL;
+		if (FAILED(CreateTexture(lpFileName)))
+		{
+			return E_FAIL;
+		}
 	}
 	//サンプラ作成.
 	if( FAILED( CreateSampler() ) )
@@ -441,4 +444,23 @@ void CSprite2D::Render()
 	//アルファブレンド無効にする.
 	CDirectX11::GetInstance()->SetAlphaBlend( false );
 
+}
+
+//テクスチャ変更
+void CSprite2D::SetTexture(
+	ID3D11ShaderResourceView* pTexture)
+{
+	if (m_pTexture == pTexture)
+	{
+		return;
+	}
+
+	if (pTexture != nullptr)
+	{
+		pTexture->AddRef();
+	}
+
+	SAFE_RELEASE(m_pTexture);
+
+	m_pTexture = pTexture;
 }

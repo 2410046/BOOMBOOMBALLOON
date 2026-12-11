@@ -154,6 +154,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>Source\Effekseer\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -172,6 +173,7 @@
     <ClCompile Include="Source\Camera\CCamera.cpp" />
     <ClCompile Include="Source\CCount\CCount.cpp" />
     <ClCompile Include="Source\CGameObject\CGameObject.cpp" />
+    <ClCompile Include="Source\CGameObject\CGifObject\CGifObject.cpp" />
     <ClCompile Include="Source\CGameObject\CMeshObject\CCharacter.cpp" />
     <ClCompile Include="Source\CGameObject\CMeshObject\CCloud\CCloud.cpp" />
     <ClCompile Include="Source\CGameObject\CMeshObject\CCloud\CCloudManager\CCloudManager.cpp" />
@@ -243,6 +245,7 @@
     <ClInclude Include="Source\Camera\CCamera.h" />
     <ClInclude Include="Source\CCount\CCount.h" />
     <ClInclude Include="Source\CGameObject\CGameObject.h" />
+    <ClInclude Include="Source\CGameObject\CGifObject\CGifObject.h" />
     <ClInclude Include="Source\CGameObject\CMeshObject\CCharacter.h" />
     <ClInclude Include="Source\CGameObject\CMeshObject\CCloud\CCloud.h" />
     <ClInclude Include="Source\CGameObject\CMeshObject\CCloud\CCloudManager\CCloudManager.h" />

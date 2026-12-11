@@ -405,6 +405,7 @@
     <ClCompile Include="Source\CGameObject\CUIObject\Number\Number.cpp">
       <Filter>Source\GameObject\UIObject\Number</Filter>
     </ClCompile>
+    <ClCompile Include="Source\CGameObject\CGifObject\CGifObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Global.h">
@@ -620,6 +621,7 @@
     <ClInclude Include="Source\CGameObject\CUIObject\Number\Number.h">
       <Filter>Source\GameObject\UIObject\Number</Filter>
     </ClInclude>
+    <ClInclude Include="Source\CGameObject\CGifObject\CGifObject.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Data\Shader\Sprite3D.hlsl">

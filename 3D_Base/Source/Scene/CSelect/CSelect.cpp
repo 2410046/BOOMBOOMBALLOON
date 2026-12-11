@@ -53,6 +53,11 @@ void CSelect::Create()
 	}
 
 	m_pBack = std::make_unique<CUIObject>();
+//
+// 
+// 
+// 
+// 	m_pGifBack = std::make_unique<CGifObject>();
 
 }
 //ロード関数
@@ -101,6 +106,8 @@ HRESULT CSelect::LoadData()
 	CCamera::GetInstance()->SetCamera(Camera_Pos, Look_Pos);
 	//ライトの設定
 	CCamera::GetInstance()->SetLight(Light_Pos);
+
+
 
 	return S_OK;
 }

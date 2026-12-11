@@ -71,7 +71,8 @@ public:
 
 	//レンダリング用.
 	void Render();
-
+	// テクスチャ変更
+	void SetTexture(ID3D11ShaderResourceView* pTexture);
 	//座標情報を設定.
 	void SetPosition(const D3DXVECTOR3& vPos) {	m_vPosition = vPos;	}
 	//座標xを設定.

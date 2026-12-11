@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "CScene.h"
 #include"CGameObject/CMeshObject/CPlayer/CPlayer.h"
+#include"CGameObject/CGifObject/CGifObject.h"
 /********************************************************************************
 *	セレクトクラス.
 **/
@@ -35,5 +36,7 @@ private:
     std::vector<std::unique_ptr<CSelectUI>> m_pSelect;  //選択肢テキストクラス
     std::vector<std::unique_ptr<CUIObject>> m_pActive;  //アクティブプレイヤークラス
     std::vector<std::unique_ptr<CPlayer>> m_pPlayer;  //プレイヤーリアクションクラス
+
+  //  std::unique_ptr<CGifObject> m_pGifBack;  //プレイヤーリアクションクラス
     float m_angle = 0;
 };
