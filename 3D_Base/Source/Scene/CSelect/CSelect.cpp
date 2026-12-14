@@ -181,7 +181,7 @@ void CSelect::Draw()
 	}
 
 	//フェードの描画
-	//CFade::GetInstance()->Draw();
+	CFade::GetInstance()->Draw();
 
 }
 

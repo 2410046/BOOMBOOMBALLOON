@@ -19,13 +19,18 @@ namespace
 	constexpr float Width = 804.f;
 	constexpr float Height = 200.f;
 	//ロゴの表示位置
+	//const D3DXVECTOR3 Logo_Pos[] =
+	//{
+	//	{170.f, 100.f, 0.f}, 
+	//	{650.f, 100.f, 0.f},
+	//	{350.f, 250.f, 0.f},
+	//};
 	const D3DXVECTOR3 Logo_Pos[] =
 	{
-		{170.f, 100.f, 0.f}, 
-		{650.f, 100.f, 0.f},
-		{350.f, 250.f, 0.f},
+		{490.f, 200.f, 0.f},
+		{970.f, 200.f, 0.f},
+		{650.f, 350.f, 0.f},
 	};
-
 }
 //コンストラクタ.
 CTitle::CTitle()
@@ -83,7 +88,7 @@ HRESULT CTitle::LoadData()
 	{
 		//選択肢の座標
 		 const D3DXVECTOR3 Sell_Pos 
-			= D3DXVECTOR3(500.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
+			= D3DXVECTOR3(670.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
 
 		m_pSelect[i]->AttachSprite(
 			*CAssetManager::GetSprite2D(L"SelectText"));
@@ -156,6 +161,7 @@ void CTitle::Update()
 
 			if (m_pSelect[i]->CenterScale(Pos, m_SlectScale, MaxScale))
 			{
+				m_pSelect[i]->SetPosition(Pos);
 				m_Situation = enSituation::Select;
 			}
 		}
@@ -193,7 +199,7 @@ void CTitle::Draw()
 	//背景の描画
 	m_pSky->Draw(camera);
 
- CDirectX11::GetInstance()->SetDepth(false);
+   CDirectX11::GetInstance()->SetDepth(false);
 
 	for (size_t i = 0; i < m_pLogo.size(); ++i)
 	{
