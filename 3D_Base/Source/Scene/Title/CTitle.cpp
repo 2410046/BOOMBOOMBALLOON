@@ -19,18 +19,18 @@ namespace
 	constexpr float Width = 804.f;
 	constexpr float Height = 200.f;
 	//ロゴの表示位置
-	//const D3DXVECTOR3 Logo_Pos[] =
-	//{
-	//	{170.f, 100.f, 0.f}, 
-	//	{650.f, 100.f, 0.f},
-	//	{350.f, 250.f, 0.f},
-	//};
 	const D3DXVECTOR3 Logo_Pos[] =
 	{
-		{490.f, 200.f, 0.f},
-		{970.f, 200.f, 0.f},
-		{650.f, 350.f, 0.f},
+		{170.f, 100.f, 0.f}, 
+		{650.f, 100.f, 0.f},
+		{350.f, 250.f, 0.f},
 	};
+	//const D3DXVECTOR3 Logo_Pos[] =
+	//{
+	//	{490.f, 200.f, 0.f},
+	//	{970.f, 200.f, 0.f},
+	//	{650.f, 350.f, 0.f},
+	//};
 }
 //コンストラクタ.
 CTitle::CTitle()
@@ -88,7 +88,7 @@ HRESULT CTitle::LoadData()
 	{
 		//選択肢の座標
 		 const D3DXVECTOR3 Sell_Pos 
-			= D3DXVECTOR3(670.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
+			= D3DXVECTOR3(470.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
 
 		m_pSelect[i]->AttachSprite(
 			*CAssetManager::GetSprite2D(L"SelectText"));
@@ -220,6 +220,6 @@ void CTitle::Draw()
 	CDirectX11::GetInstance()->SetDepth(true);
 
 	//フェードの描画
-	CFade::GetInstance()->Draw();
+	//CFade::GetInstance()->Draw();
 
 }
