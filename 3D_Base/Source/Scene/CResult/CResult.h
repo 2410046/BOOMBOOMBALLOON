@@ -32,4 +32,6 @@ private:
 
     std::vector<std::unique_ptr<CPlayer>> m_pPlayer;  //プレイヤーリアクションクラス
 	float m_scale; //スケール
+    //選択肢のサイズを上げる
+     float m_SlectScale;//選択肢のサイズ
 };

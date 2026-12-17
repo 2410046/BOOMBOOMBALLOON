@@ -19,23 +19,24 @@ namespace
 	constexpr float Width = 804.f;
 	constexpr float Height = 200.f;
 	//ロゴの表示位置
-	//const D3DXVECTOR3 Logo_Pos[] =
-	//{
-	//	{170.f, 100.f, 0.f}, 
-	//	{650.f, 100.f, 0.f},
-	//	{350.f, 250.f, 0.f},
-	//};
 	const D3DXVECTOR3 Logo_Pos[] =
 	{
-		{490.f, 200.f, 0.f},
-		{970.f, 200.f, 0.f},
-		{650.f, 350.f, 0.f},
+		{170.f, 100.f, 0.f}, 
+		{650.f, 100.f, 0.f},
+		{350.f, 250.f, 0.f},
 	};
+	//const D3DXVECTOR3 Logo_Pos[] =
+	//{
+	//	{490.f, 200.f, 0.f},
+	//	{970.f, 200.f, 0.f},
+	//	{650.f, 350.f, 0.f},
+	//};
 }
 //コンストラクタ.
 CTitle::CTitle()
 	: CScene()
 	, m_LogoScale( 0.7f )
+	, m_SelectScale( 0.f )
 {
 		//BGM設定
 	m_BGM = L"BGM\\Title";
@@ -88,7 +89,7 @@ HRESULT CTitle::LoadData()
 	{
 		//選択肢の座標
 		 const D3DXVECTOR3 Sell_Pos 
-			= D3DXVECTOR3(670.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
+			= D3DXVECTOR3(470.f+ i * 40.f, 500.f + i * 100.f, 0.f);	
 
 		m_pSelect[i]->AttachSprite(
 			*CAssetManager::GetSprite2D(L"SelectText"));
@@ -126,7 +127,6 @@ void CTitle::Update()
 	{  
 		//ロゴの目標サイズ
 		constexpr float MaxScale = 0.8f;       
-
 		//拡大速度
 		constexpr float ScaleSpeed = 0.003f;
 		// ロゴの拡大率を設定
@@ -145,8 +145,6 @@ void CTitle::Update()
 		break;
 	case enSituation::Main:
 	{
-		//選択肢のサイズを上げる
-		static float m_SlectScale = 0.f;//選択肢のサイズ
 		//選択肢の目標サイズ
 		constexpr float MaxScale = 1.f;
 
@@ -154,12 +152,12 @@ void CTitle::Update()
 		for (int i = 0; i < m_pSelect.size(); ++i)
 		{
 			// 拡大率
-			const float Scale = m_SlectScale;
+			const float Scale = m_SelectScale;
 			// 拡大時に中心を維持するための座標補正
 			D3DXVECTOR3 Pos 
 				= m_pSelect[i]->GetBasePosition();
 
-			if (m_pSelect[i]->CenterScale(Pos, m_SlectScale, MaxScale))
+			if (m_pSelect[i]->CenterScale(Pos, m_SelectScale, MaxScale))
 			{
 				m_pSelect[i]->SetPosition(Pos);
 				m_Situation = enSituation::Select;
@@ -220,6 +218,6 @@ void CTitle::Draw()
 	CDirectX11::GetInstance()->SetDepth(true);
 
 	//フェードの描画
-	CFade::GetInstance()->Draw();
+	//CFade::GetInstance()->Draw();
 
 }
