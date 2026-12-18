@@ -42,6 +42,8 @@ public:
 		ALIGN16 D3DXVECTOR4	vUV;		//UV座標（x,yのみ使用）.
 		ALIGN16 float fViewPortWidth;	//ビューポートの幅
 		ALIGN16 float fViewPortHeight;	//ビューポートの高さ
+
+		ALIGN16 float fIrisScale;//縮小率
 	};
 	//頂点の構造体.
 	struct VERTEX
@@ -106,6 +108,12 @@ public:
 	//最大パターン数(マス目)を取得
 	POINTS GetPatternMax() const { return m_PatternMax; }
 
+	// アイリスアウトの縮小率を設定
+	void SetIrisScale(float scale)
+	{
+		m_IrisScale = scale;
+	}
+
 	SPRITE_STATE& GetSpriteState()
 	{
 		return m_SpriteState; // 内部状態への参照を返す
@@ -129,6 +137,7 @@ private:
 	D3DXVECTOR2		m_UV;		//テクスチャUV座標.
 
 	float			m_Alpha;	//α値(0:透明、1:完全不透明).
+	float           m_IrisScale;
 
 	SPRITE_STATE	m_SpriteState;	//スプライト情報
 	POINTS			m_PatternNo;	//パターン番号(マス目)

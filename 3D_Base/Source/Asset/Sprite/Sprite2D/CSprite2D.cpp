@@ -21,6 +21,7 @@ CSprite2D::CSprite2D()
 	, m_SpriteState		()
 	, m_PatternNo		()
 	, m_PatternMax		()
+	, m_IrisScale		( 1.0f )
 {
 }
 
@@ -408,7 +409,10 @@ void CSprite2D::Render()
 		//ビューポートの幅、高さを渡す
 		cb.fViewPortWidth	= static_cast<float>( WND_W );
 		cb.fViewPortHeight	= static_cast<float>( WND_H );
+		// アイリスアウトの縮小率
+		cb.fIrisScale = m_IrisScale;
 
+		// コンスタントバッファにコピー
 		memcpy_s(pData.pData, pData.RowPitch,
 			(void*)( &cb ), sizeof( cb ) );
 

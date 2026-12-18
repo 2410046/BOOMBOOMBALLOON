@@ -18,10 +18,10 @@ public:
     void Update() override;
     //描画関数
     void Draw() override;
-    //透明度初期化
-    void Reset();
-    //フェードアウト
-    bool FadeOut();
+    //アイリスイン
+    bool IrisIn();
+    //アイリスアウト
+    bool IrisOut();
 private:
     float m_Scale;
 };

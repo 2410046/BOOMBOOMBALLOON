@@ -218,6 +218,6 @@ void CTitle::Draw()
 	CDirectX11::GetInstance()->SetDepth(true);
 
 	//フェードの描画
-	//CFade::GetInstance()->Draw();
+	CFade::GetInstance()->Draw();
 
 }

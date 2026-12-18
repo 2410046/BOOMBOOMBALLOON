@@ -26,7 +26,7 @@ void CScene::UpdateTransition(bool UseSelect)
     if (UseSelect)
     {
         // フェードアウトが完了するまで待つ
-        if (!CFade::GetInstance()->FadeOut())
+        if (!CFade::GetInstance()->IrisOut())
         {
             return;
         }

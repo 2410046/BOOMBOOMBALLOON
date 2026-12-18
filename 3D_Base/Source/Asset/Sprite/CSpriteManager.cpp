@@ -93,8 +93,7 @@ HRESULT CSpriteManager::CreateSprite2D()
     CSprite2D::SPRITE_STATE SSMassage   = { 774.f, 241.f,995.f, 920.f, 995.f, 306.f };
     CSprite2D::SPRITE_STATE SSSelectBack = { 1280.f, 720.f, 659.f, 600.f, 659.f, 600.f };
 
-    CSprite2D::SPRITE_STATE SSFade      = { 1280.f,720.f,1672.f,941.f,557.f,311.f };
-    CSprite2D::SPRITE_STATE SSFades     = { 1280.f,720.f,565.f,272.f ,281.f,272.f };
+    CSprite2D::SPRITE_STATE SSFade      = { 1280.f,1280,260.f,260.f,260.f,260.f };
     // スプライトのデータリスト
     Sprite2DData DataList[] =
     {
@@ -111,7 +110,6 @@ HRESULT CSpriteManager::CreateSprite2D()
 
         { L"TestSky",     SSSelectBack}, //リザルト
         { L"Fade",        SSFade},
-        { L"Fades",        SSFades},
 
         
     };
@@ -142,7 +140,6 @@ HRESULT CSpriteManager::CreateSprite3D()
     // スプライト3Dのデータリスト
     Sprite3DData DataList[] =
     {
-        { L"Black" , SSFade}, //フェード
         { L"TimeArrow",       SSArrow },
     };
 

@@ -7,6 +7,7 @@
 SceneManager::SceneManager()
     : m_pScene(nullptr)
     , m_hWnd()
+    , m_IrisInStart( true )
 {
 }
 SceneManager::~SceneManager()
@@ -29,15 +30,31 @@ void SceneManager::Update()
 {
     if (m_pScene != nullptr)
     {
+        //// アイリスイン
+        if (m_IrisInStart)
+        {
+            if (!CFade::GetInstance()->IrisIn())
+            {
+                return;
+            }
+
+            m_IrisInStart = false;
+        }
+
         m_pScene->Update();
 
         // 遷移要求があればシーンを切り替える
         if (!m_pScene->GetRequestScene().empty())
         {
             std::string nextScene = m_pScene->GetRequestScene();
-            //次のシーン
+
+            // 次のシーン
             NextScene(nextScene);
+
+            // 次のシーンでアイリスインを開始
+            m_IrisInStart = true;
         }
+    
     }
 }
 // 現在のシーンを描画

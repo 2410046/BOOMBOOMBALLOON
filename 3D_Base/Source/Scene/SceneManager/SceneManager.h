@@ -30,4 +30,5 @@ private:
 private:
     std::unique_ptr<CScene>		m_pScene;
     HWND                        m_hWnd;
+    bool                        m_IrisInStart;
 };

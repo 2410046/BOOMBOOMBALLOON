@@ -16,6 +16,7 @@ cbuffer per_mesh : register( b0 )	//レジスタ番号.
 	float4	g_UV		: packoffset(c5);	//UV座標（xyしか使わない）.
 	float	g_ViewPortW	: packoffset(c6);	//ビューポート幅
 	float	g_ViewPortH	: packoffset(c7);	//ビューポート高さ
+    float   g_IrisScale : packoffset(c8);	//縮小率
 };
 
 //頂点シェーダの出力パラメータ.
@@ -39,7 +40,30 @@ VS_OUTPUT VS_Main(
     output.Pos.x = (output.Pos.x / g_ViewPortW) * 2.f - 1.f;
     output.Pos.y = 1.f - (output.Pos.y / g_ViewPortH) * 2.f;
 	
-	output.UV = UV;
+	// UV座標
+    float2 localUV = UV;
+
+  //  // アイリスアウト中だけUVを操作
+  //  if (g_IrisScale < 1.0f)
+  //  {
+  //     // // UVの中心を基準に縮小
+  //     // localUV = (UV - 0.5f) / max(g_IrisScale, 0.001f) + 0.5f;
+
+  //     //// UVが画像の範囲外に出ないようにする
+  //     // localUV = saturate(localUV);
+		
+
+  //  // 中心を基準にUVを縮小
+  //      localUV = (UV - float2(0.5f, 0.5f))
+  //            / max(g_IrisScale, 0.001f)
+  //            + float2(0.5f, 0.5f);
+		
+		//localUV = saturate(localUV);
+
+  //  }
+
+// UV座標を設定
+    output.UV = localUV;
 	
 	//UVスクロール(UV座標を操作する)
     output.UV.x += g_UV.x;
@@ -52,7 +76,28 @@ VS_OUTPUT VS_Main(
 //画面上に評されるピクセル（ドット1つ分）の色を決定する.
 float4 PS_Main( VS_OUTPUT input ) : SV_Target
 {
-	float4 color = g_Texture.Sample( g_samLinear, input.UV );//色を返す.
+  // 完全に閉じたら黒画面
+    if (g_IrisScale <= 0.001f)
+    {
+        return float4(0.f, 0.f, 0.f, 1.f);
+    }
+
+    // 中心からの距離を拡大してサンプリングする
+    float2 localUV =
+        (input.UV - float2(0.5f, 0.5f))
+        / g_IrisScale
+        + float2(0.5f, 0.5f);
+
+    // 画像の範囲外は黒にする
+    if (localUV.x < 0.f || localUV.x > 1.f ||
+        localUV.y < 0.f || localUV.y > 1.f)
+    {
+        return float4(0.f, 0.f, 0.f, 1.f);
+    }
+
+    // ウサギ穴の画像を取得
+    float4 color = g_Texture.Sample(g_samLinear, localUV);
+
 
 	//プログラム制御のα値をテクスチャが持っているα値にかけ合わせる.
 	color.a *= g_Color.a;
